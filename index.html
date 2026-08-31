@@ -1,0 +1,1716 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AIGuide — Discover the Best AI Tools</title>
+
+    <meta name="description"
+        content="Discover AI tools for writing, images, video, coding, research, music, education, voice and productivity.">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #172033;
+            line-height: 1.6;
+        }
+
+        header {
+            background: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e5e7eb;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            gap: 22px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #4b5563;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #635bff;
+        }
+
+        .hero {
+            background: white;
+            text-align: center;
+            padding: 85px 20px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: #eeeeff;
+            color: #635bff;
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 54px;
+            line-height: 1.1;
+        }
+
+        .hero h1 span {
+            color: #635bff;
+        }
+
+        .hero p {
+            max-width: 720px;
+            margin: 20px auto 30px;
+            color: #6b7280;
+            font-size: 19px;
+        }
+
+        .search-box {
+            max-width: 760px;
+            margin: auto;
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 17px;
+            border: 1px solid #d1d5db;
+            border-radius: 12px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .search-box input:focus {
+            border-color: #635bff;
+        }
+
+        .search-box button {
+            padding: 17px 24px;
+            background: #635bff;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #searchMessage {
+            min-height: 24px;
+            margin-top: 15px;
+            color: #635bff;
+            font-weight: bold;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: auto;
+            padding: 60px 20px 80px;
+        }
+
+        section {
+            margin-bottom: 75px;
+        }
+
+        .section-heading {
+            margin-bottom: 25px;
+        }
+
+        .section-heading h2 {
+            font-size: 31px;
+        }
+
+        .section-heading p {
+            color: #6b7280;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 70px;
+        }
+
+        .stat {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
+            padding: 22px;
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .category-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .category-button {
+            padding: 11px 17px;
+            border: 1px solid #d9dce3;
+            background: white;
+            color: #374151;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .category-button:hover {
+            border-color: #635bff;
+            color: #635bff;
+        }
+
+        .category-button.active {
+            background: #635bff;
+            color: white;
+            border-color: #635bff;
+        }
+
+        .tools {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .tool {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 18px;
+            padding: 22px;
+            transition: 0.2s;
+        }
+
+        .tool:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.07);
+        }
+
+        .tool-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .tool-icon {
+            font-size: 36px;
+        }
+
+        .status {
+            background: #f1f1ff;
+            color: #635bff;
+            padding: 5px 8px;
+            border-radius: 7px;
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        .tool h3 {
+            font-size: 20px;
+            margin-top: 13px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #eeeeff;
+            color: #635bff;
+            padding: 5px 8px;
+            border-radius: 7px;
+            font-size: 10px;
+            font-weight: bold;
+            margin-top: 8px;
+        }
+
+        .rating {
+            font-size: 13px;
+            margin: 10px 0;
+        }
+
+        .tool p {
+            color: #6b7280;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .tool-button {
+            display: inline-block;
+            padding: 9px 12px;
+            background: #635bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        #noResults {
+            display: none;
+            background: white;
+            padding: 40px;
+            text-align: center;
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
+            margin-top: 20px;
+        }
+
+        .featured {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 20px;
+        }
+
+        .featured-main,
+        .featured-side {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 18px;
+            padding: 30px;
+        }
+
+        .featured-main {
+            background: linear-gradient(135deg, #ffffff, #f5f3ff);
+        }
+
+        .big-icon {
+            font-size: 55px;
+        }
+
+        .featured-main h3 {
+            font-size: 28px;
+            margin: 10px 0;
+        }
+
+        .featured-main p,
+        .featured-side p {
+            color: #6b7280;
+        }
+
+        .featured-main a {
+            display: inline-block;
+            margin-top: 20px;
+            background: #635bff;
+            color: white;
+            text-decoration: none;
+            padding: 11px 16px;
+            border-radius: 9px;
+            font-weight: bold;
+        }
+
+        .featured-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .featured-item:last-child {
+            border-bottom: none;
+        }
+
+        .articles {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .article {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
+            padding: 25px;
+        }
+
+        .article h3 {
+            margin-bottom: 10px;
+        }
+
+        .article p {
+            color: #6b7280;
+            margin-bottom: 15px;
+        }
+
+        .article a {
+            color: #635bff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        footer {
+            background: white;
+            border-top: 1px solid #e5e7eb;
+            text-align: center;
+            padding: 45px 20px;
+            color: #6b7280;
+        }
+
+        .footer-logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #172033;
+            margin-bottom: 10px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .footer-links a {
+            color: #635bff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media (max-width: 1050px) {
+
+            .tools {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+        }
+
+        @media (max-width: 800px) {
+
+            .tools {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .featured {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            header {
+                flex-direction: column;
+                gap: 14px;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .tools,
+            .articles,
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <div class="logo">
+        🤖 AIGuide
+    </div>
+
+    <nav>
+
+        <a href="#">Home</a>
+        <a href="#tools">AI Tools</a>
+        <a href="#categories">Categories</a>
+        <a href="#articles">Articles</a>
+
+    </nav>
+
+</header>
+
+
+<section class="hero">
+
+    <div class="hero-badge">
+        🚀 20+ AI tools to explore
+    </div>
+
+    <h1>
+        Discover the <span>Best AI Tools</span>
+    </h1>
+
+    <p>
+        Explore useful AI tools for writing, images, video,
+        coding, research, music, education, voice and more.
+    </p>
+
+
+    <div class="search-box">
+
+        <input
+            id="searchInput"
+            type="text"
+            placeholder="Search AI tools..."
+        >
+
+        <button onclick="searchTools()">
+            🔎 Search
+        </button>
+
+    </div>
+
+    <div id="searchMessage"></div>
+
+</section>
+
+
+<main>
+
+
+<div class="stats">
+
+    <div class="stat">
+        <div class="stat-number">20+</div>
+        <div class="stat-label">AI tools</div>
+    </div>
+
+    <div class="stat">
+        <div class="stat-number">8+</div>
+        <div class="stat-label">Categories</div>
+    </div>
+
+    <div class="stat">
+        <div class="stat-number">4</div>
+        <div class="stat-label">AI guides</div>
+    </div>
+
+    <div class="stat">
+        <div class="stat-number">Free</div>
+        <div class="stat-label">To browse</div>
+    </div>
+
+</div>
+
+
+<section id="categories">
+
+    <div class="section-heading">
+
+        <h2>
+            Explore Categories
+        </h2>
+
+        <p>
+            Find AI tools by what you want to do.
+        </p>
+
+    </div>
+
+
+    <div class="category-buttons">
+
+        <button class="category-button active"
+            onclick="filterCategory('all', this)">
+            All
+        </button>
+
+        <button class="category-button"
+            onclick="filterCategory('writing', this)">
+            ✍️ Writing
+        </button>
+
+        <button class="category-button"
+            onclick="filterCategory('image', this)">
+            🎨 Image
+        </button>
+
+        <button class="category-button"
+            onclick="filterCategory('video', this)">
+            🎬 Video
+        </button>
+
+        <button class="category-button"
+            onclick="filterCategory('coding', this)">
+            💻 Coding
+        </button>
+
+        <button class="category-button"
+            onclick="filterCategory('music', this)">
+            🎵 Music
+        </button>
+
+        <button class="category-button"
+            onclick="filterCategory('education', this)">
+            📚 Education
+        </button>
+
+        <button class="category-button"
+            onclick="filterCategory('voice', this)">
+            🎙️ Voice
+        </button>
+
+        <button class="category-button"
+            onclick="filterCategory('research', this)">
+            🔎 Research
+        </button>
+
+    </div>
+
+</section>
+
+
+<section id="tools">
+
+    <div class="section-heading">
+
+        <h2>
+            Popular AI Tools
+        </h2>
+
+        <p>
+            Browse the directory and explore tools that match your needs.
+        </p>
+
+    </div>
+
+
+    <div class="tools">
+
+
+        <!-- 1 CHATGPT -->
+
+        <div class="tool"
+            data-category="writing education coding research"
+            data-search="chatgpt writing education coding research ai assistant">
+
+            <div class="tool-top">
+                <div class="tool-icon">🤖</div>
+                <span class="status">Review</span>
+            </div>
+
+            <h3>ChatGPT</h3>
+
+            <span class="tag">AI Assistant</span>
+
+            <div class="rating">
+                ⭐⭐⭐⭐⭐ 4.8
+            </div>
+
+            <p>
+                AI assistant for writing, learning,
+                brainstorming and coding.
+            </p>
+
+            <a href="chatgpt.html" class="tool-button">
+                AIGuide Review →
+            </a>
+
+        </div>
+
+
+        <!-- 2 GEMINI -->
+
+        <div class="tool"
+            data-category="writing education research"
+            data-search="gemini google writing education research ai assistant">
+
+            <div class="tool-top">
+                <div class="tool-icon">✨</div>
+                <span class="status">Review</span>
+            </div>
+
+            <h3>Gemini</h3>
+
+            <span class="tag">AI Assistant</span>
+
+            <div class="rating">
+                ⭐⭐⭐⭐⭐ 4.7
+            </div>
+
+            <p>
+                Google's AI assistant for questions,
+                research, writing and learning.
+            </p>
+
+            <a href="gemini.html" class="tool-button">
+                AIGuide Review →
+            </a>
+
+        </div>
+
+
+        <!-- 3 CANVA -->
+
+        <div class="tool"
+            data-category="image education"
+            data-search="canva design image presentation education graphics">
+
+            <div class="tool-top">
+                <div class="tool-icon">🎨</div>
+                <span class="status">Review</span>
+            </div>
+
+            <h3>Canva</h3>
+
+            <span class="tag">Design</span>
+
+            <div class="rating">
+                ⭐⭐⭐⭐⭐ 4.6
+            </div>
+
+            <p>
+                Design platform with AI-powered
+                visual-creation features.
+            </p>
+
+            <a href="canva.html" class="tool-button">
+                AIGuide Review →
+            </a>
+
+        </div>
+
+
+        <!-- 4 ELEVENLABS -->
+
+        <div class="tool"
+            data-category="voice music video"
+            data-search="elevenlabs voice audio speech video music">
+
+            <div class="tool-top">
+                <div class="tool-icon">🎙️</div>
+                <span class="status">Review</span>
+            </div>
+
+            <h3>ElevenLabs</h3>
+
+            <span class="tag">Voice</span>
+
+            <div class="rating">
+                ⭐⭐⭐⭐⭐ 4.7
+            </div>
+
+            <p>
+                AI voice and audio tools for
+                creators and developers.
+            </p>
+
+            <a href="elevenlabs.html" class="tool-button">
+                AIGuide Review →
+            </a>
+
+        </div>
+
+
+        <!-- 5 COPILOT -->
+
+        <div class="tool"
+            data-category="coding"
+            data-search="github copilot coding programming developer code">
+
+            <div class="tool-top">
+                <div class="tool-icon">💻</div>
+                <span class="status">Review</span>
+            </div>
+
+            <h3>GitHub Copilot</h3>
+
+            <span class="tag">Coding</span>
+
+            <div class="rating">
+                ⭐⭐⭐⭐⭐ 4.6
+            </div>
+
+            <p>
+                AI coding assistance for software
+                developers and programmers.
+            </p>
+
+            <a href="copilot.html" class="tool-button">
+                AIGuide Review →
+            </a>
+
+        </div>
+
+
+        <!-- 6 PERPLEXITY -->
+
+        <div class="tool"
+            data-category="research education"
+            data-search="perplexity search research education ai">
+
+            <div class="tool-top">
+                <div class="tool-icon">🔎</div>
+                <span class="status">Review</span>
+            </div>
+
+            <h3>Perplexity</h3>
+
+            <span class="tag">Research</span>
+
+            <div class="rating">
+                ⭐⭐⭐⭐⭐ 4.6
+            </div>
+
+            <p>
+                AI-powered search and research
+                assistant.
+            </p>
+
+            <a href="perplexity.html" class="tool-button">
+                AIGuide Review →
+            </a>
+
+        </div>
+
+
+        <!-- 7 CLAUDE -->
+
+        <div class="tool"
+            data-category="writing coding research education"
+            data-search="claude anthropic writing coding research assistant">
+
+            <div class="tool-top">
+                <div class="tool-icon">🧠</div>
+                <span class="status">Explore</span>
+            </div>
+
+            <h3>Claude</h3>
+
+            <span class="tag">AI Assistant</span>
+
+            <div class="rating">
+                ⭐⭐⭐⭐⭐
+            </div>
+
+            <p>
+                AI assistant for writing, analysis,
+                coding and professional tasks.
+            </p>
+
+            <a
+                href="https://claude.ai/"
+                target="_blank"
+                class="tool-button">
+                Visit Tool →
+            </a>
+
+        </div>
+
+
+        <!-- 8 ADOBE FIREFLY -->
+
+        <div class="tool"
+            data-category="image video"
+            data-search="adobe firefly image video design creative">
+
+            <div class="tool-top">
+                <div class="tool-icon">🔥</div>
+                <span class="status">Explore</span>
+            </div>
+
+            <h3>Adobe Firefly</h3>
+
+            <span class="tag">Creative AI</span>
+
+            <div class="rating">
+                ⭐⭐⭐⭐⭐
+            </div>
+
+            <p>
+                Generative AI tools for images,
+                video and creative projects.
+            </p>
+
+            <a
+                href="https://firefly.adobe.com/"
+                target="_blank"
+                class="tool-button">
+                Visit Tool →
+            </a>
+
+        </div>
+
+
+        <!-- 9 RUNWAY -->
+
+        <div class="tool"
+            data-category="video image"
+            data-search="runway video image filmmaking creative ai">
+
+            <div class="tool-top">
+                <div class="tool-icon">🎥</div>
+                <span class="status">Explore</span>
+            </div>
+
+            <h3>Runway</h3>
+
+            <span class="tag">Video</span>
+
+            <div class="rating">
+                ⭐⭐⭐⭐⭐
+            </div>
+
+            <p>
+                AI-powered creative tools for
+                video generation and production.
+            </p>
+
+            <a
+                href="https://runwayml.com/"
+                target="_blank"
+                class="tool-button">
+                Visit Tool →
+            </a>
+
+        </div>
+
+
+        <!-- 10 GOOGLE VEO -->
+
+        <div class="tool"
+            data-category="video"
+            data-search="google veo video generation filmmaking ai">
+
+            <div class="tool-top">
+                <div class="tool-icon">🎬</div>
+                <span class="status">Explore</span>
+            </div>
+
+            <h3>Google Veo</h3>
+
+            <span class="tag">Video</span>
+
+            <div class="rating">
+                ⭐⭐⭐⭐⭐
+            </div>
+
+            <p>
+                Google's generative video technology
+                for creative video generation.
+            </p>
+
+            <a
+                href="https://deepmind.google/models/veo/"
+                target="_blank"
+                class="tool-button">
+                Visit Tool →
+            </a>
+
+        </div>
+
+
+        <!-- 11 CURSOR -->
+
+        <div class="tool"
+            data-category="coding"
+            data-search="cursor ai coding programming editor developer">
+
+            <div class="tool-top">
+                <div class="tool-icon">🖥️</div>
+                <span class="status">Explore</span>
+            </div>
+
+            <h3>Cursor</h3>
+
+            <span class="tag">Coding</span>
+
+            <div class="rating">
+                ⭐⭐⭐⭐⭐
+            </div>
+
+            <p>
+                AI-first coding environment designed
+                for software development.
+            </p>
+
+            <a
+                href="https://cursor.com/"
+                target="_blank"
+                class="tool-button">
+                Visit Tool →
+            </a>
+
+        </div>
+
+
+        <!-- 12 WINDSURF -->
+
+        <div class="tool"
+            data-category="coding"
+            data-search="windsurf coding programming developer ai editor">
+
+            <div class="tool-top">
+                <div class="tool-icon">🌊</div>
+                <span class="status">Explore</span>
+            </div>
+
+            <h3>Windsurf</h3>
+
+            <span class="tag">Coding</span>
+
+            <div class="rating">
+                ⭐⭐⭐⭐⭐
+            </div>
+
+            <p>
+                AI-assisted development environment
+                for programmers.
+            </p>
+
+            <a
+                href="https://windsurf.com/"
+                target="_blank"
+                class="tool-button">
+                Visit Tool →
+            </a>
+
+        </div>
+
+
+        <!-- 13 GEMINI CODE ASSIST -->
+
+        <div class="tool"
+            data-category="coding"
+            data-search="gemini code assist google coding programming developer">
+
+            <div class="tool-top">
+                <div class="tool-icon">✨</div>
+                <span class="status">Explore</span>
+            </div>
+
+            <h3>Gemini Code Assist</h3>
+
+            <span class="tag">Coding</span>
+
+            <div class="rating">
+                ⭐⭐⭐⭐⭐
+            </div>
+
+            <p>
+                Google's developer-focused AI coding
+                assistance.
+            </p>
+
+            <a
+                href="https://cloud.google.com/gemini/docs/codeassist/overview"
+                target="_blank"
+                class="tool-button">
+                Visit Tool →
+            </a>
+
+        </div>
+
+
+        <!-- 14 SUNO -->
+
+        <div class="tool"
+            data-category="music"
+            data-search="suno music ai song audio creative">
+
+            <div class="tool-top">
+                <div class="tool-icon">🎵</div>
+                <span class="status">Explore</span>
+            </div>
+
+            <h3>Suno</h3>
+
+            <span class="tag">Music</span>
+
+            <div class="rating">
+                ⭐⭐⭐⭐⭐
+            </div>
+
+            <p>
+                AI music creation platform for
+                generating musical ideas and songs.
+            </p>
+
+            <a
+                href="https://suno.com/"
+                target="_blank"
+                class="tool-button">
+                Visit Tool →
+            </a>
+
+        </div>
+
+
+        <!-- 15 UDIO -->
+
+        <div class="tool"
+            data-category="music"
+            data-search="udio music ai song audio creative">
+
+            <div class="tool-top">
+                <div class="tool-icon">🎶</div>
+                <span class="status">Explore</span>
+            </div>
+
+            <h3>Udio</h3>
+
+            <span class="tag">Music</span>
+
+            <div class="rating">
+                ⭐⭐⭐⭐⭐
+            </div>
+
+            <p>
+                AI-powered music creation and
+                experimentation platform.
+            </p>
+
+            <a
+                href="https://www.udio.com/"
+                target="_blank"
+                class="tool-button">
+                Visit Tool →
+            </a>
+
+        </div>
+
+
+        <!-- 16 GRAMMARLY -->
+
+        <div class="tool"
+            data-category="writing education"
+            data-search="grammarly writing grammar editing ai education">
+
+            <div class="tool-top">
+                <div class="tool-icon">✍️</div>
+                <span class="status">Explore</span>
+            </div>
+
+            <h3>Grammarly</h3>
+
+            <span class="tag">Writing</span>
+
+            <div class="rating">
+                ⭐⭐⭐⭐⭐
+            </div>
+
+            <p>
+                AI-powered writing assistance,
+                rewriting and communication tools.
+            </p>
+
+            <a
+                href="https://www.grammarly.com/"
+                target="_blank"
+                class="tool-button">
+                Visit Tool →
+            </a>
+
+        </div>
+
+
+        <!-- 17 NOTEBOOKLM -->
+
+        <div class="tool"
+            data-category="research education"
+            data-search="notebooklm google research education study notes">
+
+            <div class="tool-top">
+                <div class="tool-icon">📓</div>
+                <span class="status">Explore</span>
+            </div>
+
+            <h3>NotebookLM</h3>
+
+            <span class="tag">Research</span>
+
+            <div class="rating">
+                ⭐⭐⭐⭐⭐
+            </div>
+
+            <p>
+                AI research assistant for working
+                with your own sources.
+            </p>
+
+            <a
+                href="https://notebooklm.google/"
+                target="_blank"
+                class="tool-button">
+                Visit Tool →
+            </a>
+
+        </div>
+
+
+        <!-- 18 IDEOGRAM -->
+
+        <div class="tool"
+            data-category="image"
+            data-search="ideogram image design ai generator">
+
+            <div class="tool-top">
+                <div class="tool-icon">🖼️</div>
+                <span class="status">Explore</span>
+            </div>
+
+            <h3>Ideogram</h3>
+
+            <span class="tag">Image</span>
+
+            <div class="rating">
+                ⭐⭐⭐⭐⭐
+            </div>
+
+            <p>
+                AI image-generation platform for
+                creative visual projects.
+            </p>
+
+            <a
+                href="https://ideogram.ai/"
+                target="_blank"
+                class="tool-button">
+                Visit Tool →
+            </a>
+
+        </div>
+
+
+        <!-- 19 LEONARDO AI -->
+
+        <div class="tool"
+            data-category="image"
+            data-search="leonardo ai image generator design art">
+
+            <div class="tool-top">
+                <div class="tool-icon">🦁</div>
+                <span class="status">Explore</span>
+            </div>
+
+            <h3>Leonardo AI</h3>
+
+            <span class="tag">Image</span>
+
+            <div class="rating">
+                ⭐⭐⭐⭐⭐
+            </div>
+
+            <p>
+                AI creative platform for image
+                generation and visual content.
+            </p>
+
+            <a
+                href="https://leonardo.ai/"
+                target="_blank"
+                class="tool-button">
+                Visit Tool →
+            </a>
+
+        </div>
+
+
+        <!-- 20 JASPER -->
+
+        <div class="tool"
+            data-category="writing"
+            data-search="jasper writing marketing content ai">
+
+            <div class="tool-top">
+                <div class="tool-icon">✏️</div>
+                <span class="status">Explore</span>
+            </div>
+
+            <h3>Jasper</h3>
+
+            <span class="tag">Writing</span>
+
+            <div class="rating">
+                ⭐⭐⭐⭐⭐
+            </div>
+
+            <p>
+                AI-focused content and marketing
+                platform for teams and creators.
+            </p>
+
+            <a
+                href="https://www.jasper.ai/"
+                target="_blank"
+                class="tool-button">
+                Visit Tool →
+            </a>
+
+        </div>
+
+
+    </div>
+
+
+    <div id="noResults">
+
+        <h3>
+            😕 No tools found
+        </h3>
+
+        <p>
+            Try another search term or category.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURED -->
+
+<section>
+
+    <div class="section-heading">
+
+        <h2>
+            Featured on AIGuide
+        </h2>
+
+        <p>
+            Start with one of our detailed reviews.
+        </p>
+
+    </div>
+
+
+    <div class="featured">
+
+
+        <div class="featured-main">
+
+            <div class="big-icon">
+                🤖
+            </div>
+
+            <h3>
+                ChatGPT
+            </h3>
+
+            <p>
+                Read our detailed AIGuide review covering
+                features, uses, strengths and limitations.
+            </p>
+
+            <a href="chatgpt.html">
+                Read Full Review →
+            </a>
+
+        </div>
+
+
+        <div class="featured-side">
+
+            <div class="featured-item">
+
+                <h3>
+                    🧠 Claude
+                </h3>
+
+                <p>
+                    AI assistant for writing,
+                    analysis and coding.
+                </p>
+
+            </div>
+
+
+            <div class="featured-item">
+
+                <h3>
+                    🎬 Google Veo
+                </h3>
+
+                <p>
+                    Generative video technology
+                    for creative projects.
+                </p>
+
+            </div>
+
+
+            <div class="featured-item">
+
+                <h3>
+                    🖥️ Cursor
+                </h3>
+
+                <p>
+                    AI-focused coding environment
+                    for developers.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ARTICLES -->
+
+<section id="articles">
+
+    <div class="section-heading">
+
+        <h2>
+            Latest AI Guides
+        </h2>
+
+        <p>
+            Practical guides to help you choose and use AI tools.
+        </p>
+
+    </div>
+
+
+    <div class="articles">
+
+
+        <div class="article">
+
+            <h3>
+                Best Free AI Tools for Students
+            </h3>
+
+            <p>
+                Discover useful AI tools for
+                studying, writing and learning.
+            </p>
+
+            <a href="students-ai-tools.html">
+                Read Guide →
+            </a>
+
+        </div>
+
+
+        <div class="article">
+
+            <h3>
+                Best AI Image Generators
+            </h3>
+
+            <p>
+                Explore tools for creating images
+                with artificial intelligence.
+            </p>
+
+            <a href="image-ai-tools.html">
+                Read Guide →
+            </a>
+
+        </div>
+
+
+        <div class="article">
+
+            <h3>
+                Best AI Video Generators
+            </h3>
+
+            <p>
+                Discover tools for creating
+                and editing video with AI.
+            </p>
+
+            <a href="video-ai-tools.html">
+                Read Guide →
+            </a>
+
+        </div>
+
+
+        <div class="article">
+
+            <h3>
+                Best AI Coding Tools
+            </h3>
+
+            <p>
+                Find AI tools that can help
+                with programming and development.
+            </p>
+
+            <a href="coding-ai-tools.html">
+                Read Guide →
+            </a>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+</main>
+
+
+<footer>
+
+    <div class="footer-logo">
+        🤖 AIGuide
+    </div>
+
+    <p>
+        Discover. Learn. Create with AI.
+    </p>
+
+    <div class="footer-links">
+
+        <a href="about.html">About</a>
+
+        <a href="contact.html">Contact</a>
+
+        <a href="privacy.html">Privacy Policy</a>
+
+        <a href="terms.html">Terms of Use</a>
+
+    </div>
+
+    <p>
+        © 2026 AIGuide. All rights reserved.
+    </p>
+
+</footer>
+
+
+<script>
+
+const allTools =
+    document.querySelectorAll(".tool");
+
+
+function filterCategory(category, button) {
+
+    const searchInput =
+        document.getElementById("searchInput");
+
+    const message =
+        document.getElementById("searchMessage");
+
+    const noResults =
+        document.getElementById("noResults");
+
+    searchInput.value = "";
+
+    let found = 0;
+
+
+    document
+        .querySelectorAll(".category-button")
+        .forEach(function(btn) {
+
+            btn.classList.remove("active");
+
+        });
+
+
+    button.classList.add("active");
+
+
+    allTools.forEach(function(tool) {
+
+        const categories =
+            tool.dataset.category.toLowerCase();
+
+
+        if (
+            category === "all" ||
+            categories.includes(category)
+        ) {
+
+            tool.style.display = "block";
+
+            found++;
+
+        } else {
+
+            tool.style.display = "none";
+
+        }
+
+    });
+
+
+    if (category === "all") {
+
+        message.innerText =
+            "Showing all AI tools.";
+
+    } else {
+
+        message.innerText =
+            "Showing " + category + " AI tools.";
+
+    }
+
+
+    noResults.style.display =
+        found === 0 ? "block" : "none";
+
+}
+
+
+function searchTools() {
+
+    const searchInput =
+        document.getElementById("searchInput");
+
+    const searchText =
+        searchInput.value.toLowerCase().trim();
+
+    const message =
+        document.getElementById("searchMessage");
+
+    const noResults =
+        document.getElementById("noResults");
+
+    let found = 0;
+
+
+    document
+        .querySelectorAll(".category-button")
+        .forEach(function(btn) {
+
+            btn.classList.remove("active");
+
+        });
+
+
+    allTools.forEach(function(tool) {
+
+        const text =
+            tool.innerText.toLowerCase();
+
+        const searchData =
+            tool.dataset.search.toLowerCase();
+
+        const categories =
+            tool.dataset.category.toLowerCase();
+
+
+        if (
+            searchText === "" ||
+            text.includes(searchText) ||
+            searchData.includes(searchText) ||
+            categories.includes(searchText)
+        ) {
+
+            tool.style.display = "block";
+
+            found++;
+
+        } else {
+
+            tool.style.display = "none";
+
+        }
+
+    });
+
+
+    if (searchText === "") {
+
+        message.innerText =
+            "Showing all AI tools.";
+
+    }
+
+    else if (found > 0) {
+
+        message.innerText =
+            "✅ Found " +
+            found +
+            " AI tool(s) for: " +
+            searchText;
+
+    }
+
+    else {
+
+        message.innerText =
+            "❌ No AI tools found for: " +
+            searchText;
+
+    }
+
+
+    noResults.style.display =
+        found === 0 ? "block" : "none";
+
+}
+
+
+document
+    .getElementById("searchInput")
+    .addEventListener("keyup", function(event) {
+
+        if (event.key === "Enter") {
+
+            searchTools();
+
+        }
+
+    });
+
+</script>
+
+
+</body>
+
+</html>
